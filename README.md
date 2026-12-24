@@ -25,6 +25,8 @@ The system automates inventory monitoring by classifying products into three cat
 
 ## Architecture
 
+![AWS Inventory Management System Architecture](architecture.png)
+
 1. User opens the inventory management website.
 2. User uploads an inventory CSV file.
 3. API Gateway generates a presigned upload URL.
