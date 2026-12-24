@@ -1,0 +1,143 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Inventory<span>Pro</span></h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#upload-section">Upload Inventory</a>
+            <a href="#reports-section">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Inventory Management System
+            <br>Powered by AWS
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Monitor and manage your inventory</p>
+            </div>
+
+            <div class="user-info">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Welcome to InventoryPro</h2>
+                <p>Track product expiry dates and manage your inventory efficiently.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">--</h2>
+            </div>
+
+            <div class="stat-card expired">
+                <p>Expired Products</p>
+                <h2 id="expiredCount">--</h2>
+            </div>
+
+            <div class="stat-card expiring">
+                <p>Expiring Soon</p>
+                <h2 id="expiringCount">--</h2>
+            </div>
+
+            <div class="stat-card safe">
+                <p>Safe Products</p>
+                <h2 id="safeCount">--</h2>
+            </div>
+
+        </section>
+
+        <section class="content-card" id="upload-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Upload Inventory</h2>
+                    <p>Upload your inventory CSV file for automatic processing.</p>
+                </div>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-icon">↑</div>
+
+                <h3>Select Inventory CSV</h3>
+                <p>Choose a CSV file from your computer.</p>
+
+                <input
+                    type="file"
+                    id="csvFile"
+                    accept=".csv,text/csv"
+                >
+
+                <button id="uploadBtn" type="button">
+                    Upload and Process
+                </button>
+
+                <p id="uploadStatus" role="status"></p>
+            </div>
+        </section>
+
+        <section class="content-card" id="reports-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Generated Reports</h2>
+                    <p>View and download your processed inventory reports.</p>
+                </div>
+
+                <button id="refreshBtn" type="button" class="secondary-btn">
+                    Refresh Reports
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report Name</th>
+                            <th>File Size</th>
+                            <th>Last Modified</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportsTable">
+                        <tr>
+                            <td colspan="4">Reports will appear here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="reportsStatus" role="status"></p>
+
+        </section>
+
+        <footer>
+            InventoryPro © 2026 | AWS Serverless Inventory Management
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
